@@ -115,7 +115,7 @@ function layOut(screen, display, changes) {
   const place = (i) => placed[i] ??= (() => {
     const item = items[i], look = lookOf(item, changes, display);
     const line = item.cells ? placeCells(item, look, display) : placeLine(item, look, display, item.after && place(item.after[0]));
-    return { item, look, ...line, ink: inkOf(line, look, item, DISPLAYS[display].scale) };
+    return { item, look, changed: item.role in changes, ...line, ink: inkOf(line, look, item, DISPLAYS[display].scale) };
   })();
   items.forEach((_, i) => place(i));
   return placed;

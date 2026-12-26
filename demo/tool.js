@@ -34,7 +34,7 @@ function showPictures() {
     if (other) drawScreen(element("other-radio"), layOut(now.screen, now.display, other), now);
   });
   const percent = Math.round(width * devicePixelRatio / across * 100);
-  element("picture-note").textContent = view.holding ? "These are the defaults. Let go to see your changes." : `${across} × ${height} pixels, shown at ${percent} %`;
+  element("picture-note").textContent = view.holding ? "These are the defaults. Let go to see your changes." : `${across} × ${height} pixels, shown at ${percent} %.`;
   element("this-title").hidden = !other;
   element("other-title").textContent = view.compare === "defaults" ? "Defaults" : view.compare.slice(2);
   element("real-size").hidden = view.kind !== "real";
@@ -56,7 +56,7 @@ function showLegend() {
 
 /** What does not fit: on this screen at once, on the others a moment later */
 function showMisfits(wrong) {
-  const go = (screen, misfit) => { view.screen = screen; selectRole(misfit.text.item.role, layOut(screen, view.display, design.changes).findIndex((t) => t.item === misfit.text.item)); };
+  const go = (screen, misfit) => { view.screen = screen; selectRole(misfit.text.item.role, layOut(screen, view.display, design.changes).findIndex((t) => t.item === misfit.text.item)); showChosen(); };
   const entries = (list) => list.map((misfit) => button(misfitWords(misfit), () => go(misfit.screen ?? view.screen, misfit)));
   element("misfits-here").replaceChildren(...entries(wrong));
   element("misfits-title").textContent = wrong.length ? `${wrong.length} ${wrong.length === 1 ? "text does" : "texts do"} not fit on this screen` : "Every text on this screen fits its place";
@@ -89,10 +89,16 @@ function moveScreen(by) {
 }
 element("screen-before").onclick = () => moveScreen(-1);
 element("screen-after").onclick = () => moveScreen(1);
+/** In the enlarged picture: moves to the chosen text */
+function showChosen() {
+  const frame = stage.parentElement, { ink } = placed[view.text], unit = stage.clientWidth / DISPLAYS[view.display].width;
+  if (view.kind !== "zoom") return;
+  frame.scrollTo((ink[0] + ink[2]) / 2 * unit - frame.clientWidth / 2, (ink[1] + ink[3]) / 2 * unit - frame.clientHeight / 2);
+}
 const markDisplay = choice(element("displays"), Object.values(DISPLAYS).map(({ width, height }) => `${width} × ${height}`), (i) => { view.display = Object.keys(DISPLAYS)[i]; update(); });
-const markView = choice(element("views"), VIEWS.map(([, name]) => name), (i) => { view.kind = VIEWS[i][0]; update(); });
+const markView = choice(element("views"), VIEWS.map(([, name]) => name), (i) => { view.kind = VIEWS[i][0]; update(); showChosen(); });
 const ZOOMS = [2, 3, 4, 6];
-const markZoom = choice(element("zooms"), ZOOMS.map((zoom) => `${zoom} ×`), (i) => { view.zoom = ZOOMS[i]; update(); });
+const markZoom = choice(element("zooms"), ZOOMS.map((zoom) => `${zoom} ×`), (i) => { view.zoom = ZOOMS[i]; update(); showChosen(); });
 element("card-size").oninput = () => { view.pxPerMm = element("card-size").value / CARD_WIDTH; update(); };
 toggle(element("tint"), (on) => { view.tinted = on; update(); });
 
@@ -145,6 +151,7 @@ stage.onkeydown = (event) => {
     const order = placed.map((_, i) => i).sort((a, b) => Math.round((placed[a].item.y - placed[b].item.y) / 12) || placed[a].ink[0] - placed[b].ink[0]);
     const next = order[(order.indexOf(view.text) + by + order.length) % order.length];
     selectRole(placed[next].item.role, next);
+    showChosen();
   } else if (event.key === "+" || event.key === "-") element(event.key === "+" ? "role-size-more" : "role-size-less").click();
   else return;
   event.preventDefault();

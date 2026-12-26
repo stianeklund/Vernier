@@ -97,7 +97,7 @@ figcaption { color: var(--amber); font: 17px "Vernier Wide"; margin-bottom: 6px;
 #legend { display: flex; flex-wrap: wrap; gap: 4px 24px; margin-top: 10px; font-size: 17px; }
 
 .panel { grid-column: 2; grid-row: 1 / span 2; position: sticky; top: 12px; max-height: calc(100vh - 24px); overflow-y: auto; background: #0a0d10; border: 1px solid var(--line); border-radius: 6px; padding: 14px; scrollbar-width: thin; }
-.panel select { width: 100%; font-size: 17px; }
+.panel select { width: 100%; font: 18px "Vernier Text" !important; }
 .panel p { margin: 6px 0 0; font-size: 14px; line-height: 1.4; color: var(--soft); }
 #role-about { min-height: 20px; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; margin-bottom: 10px; }
 .choice.two { display: grid; grid-template-columns: 1fr 1fr; }
@@ -221,7 +221,7 @@ dialog p { color: #ff8578; margin: 0 0 10px; min-height: 1.4em; }
         </figure>
       </div>
       <div id="legend" hidden></div>
-      <p class="note" id="picture-note"></p>
+      <p class="note"><span id="picture-note"></span> The display itself takes a smaller size when a text is too long for its place. This page keeps the size you choose, and marks the text in red.</p>
     </div>
 
     <aside class="panel" aria-label="The chosen kind of text">
@@ -604,7 +604,7 @@ function layOut(screen, display, changes) {
   const place = (i) => placed[i] ??= (() => {
     const item = items[i], look = lookOf(item, changes, display);
     const line = item.cells ? placeCells(item, look, display) : placeLine(item, look, display, item.after && place(item.after[0]));
-    return { item, look, ...line, ink: inkOf(line, look, item, DISPLAYS[display].scale) };
+    return { item, look, changed: item.role in changes, ...line, ink: inkOf(line, look, item, DISPLAYS[display].scale) };
   })();
   items.forEach((_, i) => place(i));
   return placed;
@@ -670,18 +670,19 @@ async function pictureOf(screen, display) {
 /** How far a text goes past each limit. Room is measured in the picture of the firmware */
 function overflows(text, all, display) {
   const { width, height, scale } = DISPLAYS[display], { item, ink, left, right } = text, role = ROLES.get(item.role);
-  const margin = (role.margin ?? 1) * scale, [x0, y0, x1, y1] = item.room, found = [];
+  const margin = (role.margin ?? 0) * scale, [x0, y0, x1, y1] = item.room, found = [];
   const place = `its ${role.place ?? "place"}`;
   const add = (over, what) => { if (over > 0.05) found.push({ over, what }); };
   if (item.widest) add(right - left - item.widest * scale, place);
   // The firmware counts the whole width of the letters where it takes a smaller size by itself
   const [start, end] = role.margin ? [left, right] : [ink[0], ink[2]];
-  const sides = Math.max(0, x0 + margin - start) + Math.max(0, end - (x1 - margin));
+  const before = item.align === "left" ? 0 : Math.max(0, x0 + margin - start);  // Otherwise the left side is where it was
+  const sides = before + Math.max(0, end - (x1 - margin));
   add(sides, place);
   add(Math.max(0, y0 - ink[1]) + Math.max(0, ink[3] - y1), `the height of ${place}`);
   add(Math.max(0, -ink[0]) + Math.max(0, ink[2] - width) + Math.max(0, -ink[1]) + Math.max(0, ink[3] - height), "the edge of the screen");
   for (const other of all) {
-    if (other === text) continue;
+    if (other === text || (other.changed && (!text.changed || all.indexOf(other) < all.indexOf(text)))) continue;  // Said once, by a changed text
     const across = Math.min(ink[2], other.ink[2]) - Math.max(ink[0], other.ink[0]) + scale;
     const down = Math.min(ink[3], other.ink[3]) - Math.max(ink[1], other.ink[1]);
     if (across > 0 && down > 0) add(Math.min(across, down), `“${other.item.text}”`);
@@ -983,7 +984,7 @@ for (const { title, roles } of GROUPS) {
   group.append(...roles.map((role) => new Option(role.name, role.id)));
   element("role").append(group);
 }
-element("role").onchange = () => selectRole(element("role").value);
+element("role").onchange = () => { selectRole(element("role").value); showChosen(); };
 
 const screensWith = (role) => Object.keys(DATA.screens).filter((screen) => DATA.screens[screen][view.display].some((item) => item.role === role));
 
@@ -1065,7 +1066,7 @@ function showPictures() {
     if (other) drawScreen(element("other-radio"), layOut(now.screen, now.display, other), now);
   });
   const percent = Math.round(width * devicePixelRatio / across * 100);
-  element("picture-note").textContent = view.holding ? "These are the defaults. Let go to see your changes." : `${across} × ${height} pixels, shown at ${percent} %`;
+  element("picture-note").textContent = view.holding ? "These are the defaults. Let go to see your changes." : `${across} × ${height} pixels, shown at ${percent} %.`;
   element("this-title").hidden = !other;
   element("other-title").textContent = view.compare === "defaults" ? "Defaults" : view.compare.slice(2);
   element("real-size").hidden = view.kind !== "real";
@@ -1087,7 +1088,7 @@ function showLegend() {
 
 /** What does not fit: on this screen at once, on the others a moment later */
 function showMisfits(wrong) {
-  const go = (screen, misfit) => { view.screen = screen; selectRole(misfit.text.item.role, layOut(screen, view.display, design.changes).findIndex((t) => t.item === misfit.text.item)); };
+  const go = (screen, misfit) => { view.screen = screen; selectRole(misfit.text.item.role, layOut(screen, view.display, design.changes).findIndex((t) => t.item === misfit.text.item)); showChosen(); };
   const entries = (list) => list.map((misfit) => button(misfitWords(misfit), () => go(misfit.screen ?? view.screen, misfit)));
   element("misfits-here").replaceChildren(...entries(wrong));
   element("misfits-title").textContent = wrong.length ? `${wrong.length} ${wrong.length === 1 ? "text does" : "texts do"} not fit on this screen` : "Every text on this screen fits its place";
@@ -1120,10 +1121,16 @@ function moveScreen(by) {
 }
 element("screen-before").onclick = () => moveScreen(-1);
 element("screen-after").onclick = () => moveScreen(1);
+/** In the enlarged picture: moves to the chosen text */
+function showChosen() {
+  const frame = stage.parentElement, { ink } = placed[view.text], unit = stage.clientWidth / DISPLAYS[view.display].width;
+  if (view.kind !== "zoom") return;
+  frame.scrollTo((ink[0] + ink[2]) / 2 * unit - frame.clientWidth / 2, (ink[1] + ink[3]) / 2 * unit - frame.clientHeight / 2);
+}
 const markDisplay = choice(element("displays"), Object.values(DISPLAYS).map(({ width, height }) => `${width} × ${height}`), (i) => { view.display = Object.keys(DISPLAYS)[i]; update(); });
-const markView = choice(element("views"), VIEWS.map(([, name]) => name), (i) => { view.kind = VIEWS[i][0]; update(); });
+const markView = choice(element("views"), VIEWS.map(([, name]) => name), (i) => { view.kind = VIEWS[i][0]; update(); showChosen(); });
 const ZOOMS = [2, 3, 4, 6];
-const markZoom = choice(element("zooms"), ZOOMS.map((zoom) => `${zoom} ×`), (i) => { view.zoom = ZOOMS[i]; update(); });
+const markZoom = choice(element("zooms"), ZOOMS.map((zoom) => `${zoom} ×`), (i) => { view.zoom = ZOOMS[i]; update(); showChosen(); });
 element("card-size").oninput = () => { view.pxPerMm = element("card-size").value / CARD_WIDTH; update(); };
 toggle(element("tint"), (on) => { view.tinted = on; update(); });
 
@@ -1176,6 +1183,7 @@ stage.onkeydown = (event) => {
     const order = placed.map((_, i) => i).sort((a, b) => Math.round((placed[a].item.y - placed[b].item.y) / 12) || placed[a].ink[0] - placed[b].ink[0]);
     const next = order[(order.indexOf(view.text) + by + order.length) % order.length];
     selectRole(placed[next].item.role, next);
+    showChosen();
   } else if (event.key === "+" || event.key === "-") element(event.key === "+" ? "role-size-more" : "role-size-less").click();
   else return;
   event.preventDefault();
@@ -1267,7 +1275,7 @@ for (const { title, roles } of GROUPS) {
   heading.textContent = title;
   section.append(heading);
   for (const { id, name } of roles) {
-    const row = button("", () => { selectRole(id); element("tool").scrollIntoView({ block: "start" }); }), label = document.createElement("span"), look = document.createElement("small");
+    const row = button("", () => { selectRole(id); showChosen(); element("tool").scrollIntoView({ block: "start" }); }), label = document.createElement("span"), look = document.createElement("small");
     label.textContent = name;
     row.append(label, look);
     listRows.set(id, { row, label, look });

@@ -68,7 +68,7 @@ for (const { title, roles } of GROUPS) {
   group.append(...roles.map((role) => new Option(role.name, role.id)));
   element("role").append(group);
 }
-element("role").onchange = () => selectRole(element("role").value);
+element("role").onchange = () => { selectRole(element("role").value); showChosen(); };
 
 const screensWith = (role) => Object.keys(DATA.screens).filter((screen) => DATA.screens[screen][view.display].some((item) => item.role === role));
 

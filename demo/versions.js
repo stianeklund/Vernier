@@ -75,7 +75,7 @@ for (const { title, roles } of GROUPS) {
   heading.textContent = title;
   section.append(heading);
   for (const { id, name } of roles) {
-    const row = button("", () => { selectRole(id); element("tool").scrollIntoView({ block: "start" }); }), label = document.createElement("span"), look = document.createElement("small");
+    const row = button("", () => { selectRole(id); showChosen(); element("tool").scrollIntoView({ block: "start" }); }), label = document.createElement("span"), look = document.createElement("small");
     label.textContent = name;
     row.append(label, look);
     listRows.set(id, { row, label, look });

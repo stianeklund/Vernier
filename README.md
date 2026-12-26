@@ -17,8 +17,19 @@ The font comes in four cuts:
 
 ![The four cuts of Vernier](specimen.png)
 
-To try the font, open `vernier-demo.html` in a browser. You can type your own text, look at every character, and use a
-drawing of a radio screen. The page works without a network.
+To try the font, open `vernier-demo.html` in a browser. You can type your own text, look at every character, and change
+the fonts on the screens of a radio display. The page works without a network.
+
+## Try other fonts and sizes on the display
+
+`vernier-demo.html` shows 27 screens of RemoteRadioDisplay, for 800×480 and 1280×720:
+
+1. Click a text. All texts of the same kind get an outline, and the panel shows their cut and size.
+2. Change the cut, size, letter spacing, thickness or colour. A red mark shows a text that no longer fits, and by how
+   many pixels.
+3. Hold "Hold to see defaults" to compare, or show the defaults or a saved version beside the picture.
+4. Save what you like as a version. The browser keeps it.
+5. "Copy my changes" gives a short list with the places in the firmware. "Paste changes" reads that list again.
 
 ## Files
 
@@ -44,6 +55,8 @@ build the fonts:
 | `tools/clean_milford.py` | Makes the cleaned outlines from the source |
 | `tools/make_firmware.py` | Makes the files in `firmware/` (needs Node.js) |
 | `demo/`, `tools/make_demo.py` | The parts of the demo page, and the script that joins them |
+| `demo/roles.json` | Every kind of text on the display, with its cut, size and place in the firmware |
+| `tools/screens/` | Takes the screens of the demo page from the firmware |
 | `tools/compare_fonts.py` | Lists every difference between two versions of the fonts |
 | `tools/make_release.py` | Makes the zip file |
 
