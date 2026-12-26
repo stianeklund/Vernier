@@ -15,14 +15,14 @@
 [hidden] { display: none !important; }
 html { scroll-behavior: smooth; }
 body { margin: 0; background: #000; color: var(--text); font: 16px/1.55 system-ui, sans-serif; font-synthesis: none; }
-header, main { padding: 0 24px; }
+header, main { max-width: 1808px; margin: 0 auto; padding: 0 24px; }
 header { padding-top: 40px; }
 h1, h2, h3, h4 { font-family: "Vernier Wide"; font-weight: 400; margin: 0; line-height: 1.1; }
 h1 { font-size: clamp(56px, 11vw, 104px); }
 h2 { font-size: 34px; margin-bottom: 10px; }
 h3 { font-size: 21px; }
 p { max-width: 68ch; margin: 0 0 16px; }
-header > *, section { max-width: 1120px; margin-left: auto; margin-right: auto; }
+section:not(#screen) > :not(p) { max-width: 1120px; }
 section { padding: 56px 0 0; }
 #download { padding-bottom: 72px; }
 .version { color: var(--amber); font: 20px "Vernier Wide"; margin: 6px 0 14px; }
@@ -71,7 +71,6 @@ dd { margin: 0; }
 #files span { flex: 1 1 300px; }
 
 /* The design tool */
-#screen { max-width: 1808px; }
 #tool { display: grid; grid-template-columns: minmax(0, 1fr) 350px; gap: 24px; align-items: start; scroll-margin-top: 12px; }
 #tool button, #tool select, dialog button { font-size: 16px; padding: 0 11px; }
 select, input[type="text"] { min-height: 44px; color: var(--text); background: var(--panel); border: 1px solid var(--line); border-radius: 4px; padding: 0 10px; font: 16px "Vernier Wide"; }
