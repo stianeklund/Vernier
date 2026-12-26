@@ -178,7 +178,9 @@ def draw(build, state, display, empty):
 
 
 def widest(role, x, width):
-    """The widest text the firmware allows in one of the nine columns, where nothing in the picture shows the limit"""
+    """The widest text the firmware allows, where nothing in the picture shows the limit. Most are in nine columns"""
+    if role in ("macro-names", "press-names", "hold-names"):
+        return round(width * 148 / 905 - 12, 2)
     pitch = (width - 2 * 16 - 16 + 6) / 9
     column = int((x - 13 - (16 if x > width * 2 / 3 else 0)) // pitch)
     if role == "function-words":  # A little past the bar, with room for a triangle on four of them

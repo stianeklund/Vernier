@@ -24,7 +24,7 @@
 {"id": "filter-figures", "name": "Numbers under the filter", "cut": "Vernier Text", "size": 20, "in": "widgets/filter_graph.cpp: kFigureSize", "from": {"filter_graph.cpp": ["kFigureStyle"]}},
 {"id": "gain-names", "name": "AF, RF and MUTE", "cut": "Vernier Text", "size": 22, "in": "main_screen/top_layout.h: kNameSize", "from": {"gain_pair.cpp": ["name.create", "mute_"]}},
 {"id": "f-keys", "name": "F-KEYS beside the gear", "cut": "Vernier Text", "size": 18, "in": "main_screen/macros_key.cpp: kSize", "from": {"macros_key.cpp": ["kWord"]}},
-{"id": "function-words", "name": "Function words", "about": "VOX, NOTCH, NR and the others in the row", "cut": "Vernier Wide", "size": 20, "fallback": ["Vernier Text 20", "Vernier Text 18"], "in": "main_screen/function_word.cpp: kSizes", "from": {"function_word.cpp": ["letters_"]}}
+{"id": "function-words", "name": "Function words", "about": "VOX, NOTCH, NR and the others in the row", "cut": "Vernier Wide", "size": 20, "fallback": ["Vernier Text 20", "Vernier Text 18"], "place": "bar", "in": "main_screen/function_word.cpp: kSizes", "from": {"function_word.cpp": ["letters_"]}}
 ]],
 ["While a knob is turned", [
 {"id": "turned-name", "name": "Name of the turned knob", "cut": "Vernier Text", "size": 20, "in": "main_screen/level_box.cpp: kLabelSize", "from": {"level_box.cpp": ["label_"]}},
@@ -35,10 +35,10 @@
 ]],
 ["Bottom of the screen", [
 {"id": "field-names", "name": "Names in the bottom row", "about": "MODE, BAND, AGC, ANTENNA", "cut": "Vernier Wide", "size": 20, "in": "main_screen/bottom_field.cpp: kNameSize", "from": {"bottom_field.cpp": ["name_, name_x_"]}},
-{"id": "field-values", "name": "Values in the bottom row", "about": "USB, 20 m, SLOW", "cut": "Vernier Wide", "size": 28, "fallback": ["Vernier Wide 26", "Vernier Wide 24", "Vernier Wide 22"], "in": "main_screen/bottom_field.cpp: kValueSizes", "from": {"bottom_field.cpp": ["value_, centre_"]}},
-{"id": "macro-names", "name": "Macro names above the F-keys", "cut": "Vernier Wide", "size": 18, "fallback": ["Vernier Text 18", "Vernier Text 16"], "place": "column", "margin": 5, "in": "main_screen/key_names.cpp: kOnlySizes", "rows": "one", "from": {"key_names.cpp": ["pressed.text"]}},
-{"id": "press-names", "name": "Macro names, press", "about": "The upper of two rows", "cut": "Vernier Wide", "size": 22, "fallback": ["Vernier Text 22", "Vernier Text 20", "Vernier Text 18", "Vernier Text 16"], "place": "column", "margin": 5, "in": "main_screen/key_names.cpp: kPressedSizes", "rows": "two", "from": {"key_names.cpp": ["pressed.text"]}},
-{"id": "hold-names", "name": "Macro names, hold", "about": "The lower of two rows", "cut": "Vernier Wide", "size": 16, "fallback": ["Vernier Text 16"], "place": "column", "margin": 5, "in": "main_screen/key_names.cpp: kHeldSizes", "from": {"key_names.cpp": ["held.text"]}},
+{"id": "field-values", "name": "Values in the bottom row", "about": "USB, 20 m, SLOW", "cut": "Vernier Wide", "size": 28, "fallback": ["Vernier Wide 26", "Vernier Wide 24", "Vernier Wide 22"], "place": "column", "in": "main_screen/bottom_field.cpp: kValueSizes", "from": {"bottom_field.cpp": ["value_, centre_"]}},
+{"id": "macro-names", "name": "Macro names above the F-keys", "cut": "Vernier Wide", "size": 18, "fallback": ["Vernier Text 18", "Vernier Text 16"], "place": "column", "in": "main_screen/key_names.cpp: kOnlySizes", "rows": "one", "from": {"key_names.cpp": ["pressed.text"]}},
+{"id": "press-names", "name": "Macro names, press", "about": "The upper of two rows", "cut": "Vernier Wide", "size": 22, "fallback": ["Vernier Text 22", "Vernier Text 20", "Vernier Text 18", "Vernier Text 16"], "place": "column", "in": "main_screen/key_names.cpp: kPressedSizes", "rows": "two", "from": {"key_names.cpp": ["pressed.text"]}},
+{"id": "hold-names", "name": "Macro names, hold", "about": "The lower of two rows", "cut": "Vernier Wide", "size": 16, "fallback": ["Vernier Text 16"], "place": "column", "in": "main_screen/key_names.cpp: kHeldSizes", "from": {"key_names.cpp": ["held.text"]}},
 {"id": "line-names", "name": "Names in the bottom line", "about": "AGC and ANT, when the macro names have two rows", "cut": "Vernier Wide", "size": 18, "in": "main_screen/line_field.cpp: kNameSize", "from": {"line_field.cpp": ["name_, x_"]}},
 {"id": "line-values", "name": "Values in the bottom line", "cut": "Vernier Wide", "size": 24, "in": "main_screen/line_field.cpp: kValueSize", "from": {"line_field.cpp": ["value_, value_x_"]}},
 {"id": "line-antenna", "name": "Antenna in the bottom line", "cut": "Vernier Wide", "size": 18, "in": "main_screen/bottom_line.cpp: kAntennaStyle", "from": {"bottom_line.cpp": ["antenna_"]}},

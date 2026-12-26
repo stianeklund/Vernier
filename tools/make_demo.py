@@ -12,7 +12,8 @@ from fontTools.pens.basePen import BasePen
 from fontTools.ttLib import TTFont
 
 ROOT = Path(__file__).resolve().parent.parent
-SCRIPTS = ("fonts.js", "specimen.js", "inspector.js", "radio.js", "downloads.js")
+SCRIPTS = ("fonts.js", "specimen.js", "inspector.js", "downloads.js",
+           "drawing.js", "fitting.js", "changes.js", "stage.js", "panel.js", "tool.js", "versions.js")
 CUTS = (("Vernier", "Vernier-Bold.otf", "For the frequency and the clock"),
         ("Vernier Text", "VernierText-Bold.otf", "For labels in tight places"),
         ("Vernier Wide", "VernierWide-Bold.otf", "For labels with room around them"),
@@ -73,13 +74,22 @@ def grouped(characters):
     return list(groups.items())
 
 
+def screen_data(folder):
+    """The kinds of text, and every screen with its texts and its picture without them"""
+    screens = json.loads((folder / "screens.json").read_text(encoding="utf-8"))
+    return {"roles": json.loads((folder / "roles.json").read_text(encoding="utf-8")), "screens": screens,
+            "pictures": {name: {display: base64.b64encode((folder / "screens" / display / f"{name}.png").read_bytes()).decode() for display in both}
+                         for name, both in screens.items()}}
+
+
 def make():
+    folder = ROOT / "demo"
+    version = f"{TTFont(ROOT / CUTS[0][1])['head'].fontRevision:.3f}"
     cuts = [cut_data(*cut) for cut in CUTS]
     characters = cuts[0]["glyphs"]
     data = {"cuts": cuts, "names": {c: character_name(c) for c in characters}, "groups": grouped(characters),
-            "texts": [(name, use, (ROOT / name).read_text(encoding="utf-8")) for name, use in TEXTS]}
-    folder = ROOT / "demo"
-    parts = {"VERSION": f"{TTFont(ROOT / CUTS[0][1])['head'].fontRevision:.3f}", "STYLE": (folder / "page.css").read_text(encoding="utf-8"),
+            "texts": [(name, use, (ROOT / name).read_text(encoding="utf-8")) for name, use in TEXTS], "version": version, **screen_data(folder)}
+    parts = {"VERSION": version, "STYLE": (folder / "page.css").read_text(encoding="utf-8"),
              "SCRIPT": "\n".join((folder / name).read_text(encoding="utf-8") for name in SCRIPTS),
              "DATA": json.dumps(data, ensure_ascii=False, separators=(",", ":")).replace("</", "<\\/")}
     page = (folder / "page.html").read_text(encoding="utf-8")

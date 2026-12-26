@@ -3,15 +3,17 @@
   --panel: #101418; --line: #2c333b; --text: #e9edf1; --soft: #a3adb5; --amber: #efaa39;
 }
 * { box-sizing: border-box; }
+[hidden] { display: none !important; }
 html { scroll-behavior: smooth; }
 body { margin: 0; background: #000; color: var(--text); font: 16px/1.55 system-ui, sans-serif; font-synthesis: none; }
-header, main { max-width: 1120px; margin: 0 auto; padding: 0 24px; }
+header, main { padding: 0 24px; }
 header { padding-top: 40px; }
-h1, h2, h3 { font-family: "Vernier Wide"; font-weight: 400; margin: 0; line-height: 1.1; }
+h1, h2, h3, h4 { font-family: "Vernier Wide"; font-weight: 400; margin: 0; line-height: 1.1; }
 h1 { font-size: clamp(56px, 11vw, 104px); }
 h2 { font-size: 34px; margin-bottom: 10px; }
 h3 { font-size: 21px; }
 p { max-width: 68ch; margin: 0 0 16px; }
+header > *, section { max-width: 1120px; margin-left: auto; margin-right: auto; }
 section { padding: 56px 0 0; }
 #download { padding-bottom: 72px; }
 .version { color: var(--amber); font: 20px "Vernier Wide"; margin: 6px 0 14px; }
@@ -29,13 +31,6 @@ button[aria-pressed="true"] { color: #000; background: var(--amber); border-colo
 :focus-visible { outline: 2px solid #6fb7ff; outline-offset: 2px; }
 .bar { display: flex; flex-wrap: wrap; gap: 12px; margin-bottom: 16px; align-items: end; }
 .choice { display: flex; flex-wrap: wrap; gap: 6px; }
-
-.frame { overflow-x: auto; border: 1px solid var(--line); border-radius: 6px; }
-#radio { display: block; width: 100%; background: #000; user-select: none; }
-#radio.pixels { width: 800px; }
-#radio [data-key], #radio [data-step] { cursor: pointer; }
-#radio .digit { fill: transparent; }
-@media (hover: hover) { #radio .digit:hover { fill: #ffffff1c; } }
 
 label { color: var(--soft); font-size: 14px; }
 .wide-field { flex: 1 1 340px; }
@@ -66,6 +61,102 @@ dd { margin: 0; }
 #files button { flex: 0 0 270px; text-align: left; }
 #files span { flex: 1 1 300px; }
 
+/* The design tool */
+#screen { max-width: 1808px; }
+#tool { display: grid; grid-template-columns: minmax(0, 1fr) 350px; gap: 24px; align-items: start; scroll-margin-top: 12px; }
+#tool button, #tool select, dialog button { font-size: 16px; padding: 0 11px; }
+select, input[type="text"] { min-height: 44px; color: var(--text); background: var(--panel); border: 1px solid var(--line); border-radius: 4px; padding: 0 10px; font: 16px "Vernier Wide"; }
+select:hover { border-color: var(--soft); }
+button:disabled { opacity: .4; cursor: default; }
+#tool .bar { gap: 10px 14px; margin-bottom: 12px; }
+.with-label { display: grid; gap: 3px; color: var(--soft); font-size: 14px; }
+.joined { display: flex; gap: 4px; }
+.joined select { width: 215px; font-family: "Vernier Text"; }
+.hint { border-left: 3px solid var(--amber); padding: 0 0 0 14px; margin-bottom: 14px; }
+.hint input { max-width: 620px; }
+#card { height: 26px; background: var(--amber); border-radius: 4px; max-width: 100%; }
+
+#pictures { display: flex; flex-wrap: wrap; gap: 16px; }
+figure { margin: 0; min-width: 0; max-width: 100%; }
+figcaption { color: var(--amber); font: 17px "Vernier Wide"; margin-bottom: 6px; }
+.view { max-width: 100%; overflow: auto; max-height: calc(100vh - 150px); border: 1px solid var(--line); }
+.view:not(.zoomed) { max-height: none; }
+#stage, #other-stage { position: relative; background: #000; }
+#stage canvas, #other-stage canvas { display: block; width: 100%; height: 100%; }
+.zoomed canvas { image-rendering: pixelated; }
+#overlay { position: absolute; inset: 0; width: 100%; height: 100%; pointer-events: none; }
+#legend { display: flex; flex-wrap: wrap; gap: 4px 24px; margin-top: 10px; font-size: 17px; }
+
+.panel { grid-column: 2; grid-row: 1 / span 2; position: sticky; top: 12px; max-height: calc(100vh - 24px); overflow-y: auto; background: #0a0d10; border: 1px solid var(--line); border-radius: 6px; padding: 14px; scrollbar-width: thin; }
+.panel select { width: 100%; font-size: 17px; }
+.panel p { margin: 6px 0 0; font-size: 14px; line-height: 1.4; color: var(--soft); }
+#role-about { min-height: 20px; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; margin-bottom: 10px; }
+.choice.two { display: grid; grid-template-columns: 1fr 1fr; }
+.setting { margin-top: 10px; }
+.setting label, .setting .name { color: var(--soft); font-size: 14px; }
+.setting b { color: var(--text); font: 16px "Vernier Text"; margin-left: 6px; }
+.setting em { float: right; font-style: normal; font-size: 13px; color: var(--amber); }
+.slider { display: flex; gap: 10px; align-items: center; }
+.slider button { flex: 0 0 44px; font-size: 22px !important; padding: 0 !important; }
+.slider input { flex: 1; min-width: 0; }
+#role-sizes { display: grid; grid-template-columns: repeat(9, 1fr); gap: 3px; margin-top: 6px; }
+#role-sizes button { padding: 0; font: 15px "Vernier Text"; min-height: 38px; }
+#role-sizes .missing:not([aria-pressed="true"]) { border-style: dashed; background: none; color: var(--soft); }
+#role-colors { display: grid; grid-template-columns: 2.2fr repeat(9, 1fr); gap: 3px; }
+#role-colors button { padding: 0; min-height: 38px; font-size: 13px; }
+#role-colors button:not(:first-child) { background: var(--color); }
+#role-colors button:not(:first-child)[aria-pressed="true"] { border: 3px solid #fff; box-shadow: inset 0 0 0 2px #000; }
+#role-fallback { border-left: 3px solid var(--amber); padding-left: 10px; }
+.last { display: flex; gap: 10px; align-items: center; justify-content: space-between; margin-top: 10px; }
+.last p { margin: 0; }
+summary { cursor: pointer; padding: 10px 0 6px; font-size: 14px; color: var(--soft); }
+#role-screens { display: grid; gap: 4px; }
+#role-screens button { font-size: 15px; text-align: left; }
+
+.below { min-width: 0; }
+.below h3 { margin-bottom: 8px; }
+.below h4, #misfits h4 { font: 16px "Vernier Wide"; color: var(--soft); margin: 14px 0 6px; }
+#misfits { border-left: 3px solid #52d784; padding-left: 14px; margin-bottom: 28px; }
+#misfits.wrong { border-color: #ff5a4a; }
+#misfits h3 { font-size: 18px; margin: 0; }
+#misfits-here { display: flex; flex-wrap: wrap; gap: 6px; margin-top: 8px; }
+#misfits-here:empty { display: none; }
+#misfits button { min-height: 40px; font: 15px system-ui; text-align: left; }
+#misfits small { display: block; color: var(--soft); font-size: 13px; margin-top: 2px; }
+#misfits-screens { align-items: center; font-size: 15px; color: var(--soft); }
+#misfits-screens button { padding-block: 5px; }
+.columns { display: grid; grid-template-columns: 1fr 1fr; gap: 28px; margin-bottom: 32px; }
+#save { display: flex; gap: 6px; }
+#save input { flex: 1; min-width: 0; font-family: system-ui; }
+#versions { list-style: none; display: flex; flex-wrap: wrap; gap: 6px 10px; padding: 0; margin: 10px 0 14px; }
+#versions li { display: flex; }
+#versions li > :first-child:not(:last-child) { border-radius: 4px 0 0 4px; }
+#versions .remove { border-radius: 0 4px 4px 0; border-left: 0; color: var(--soft); font-family: system-ui; }
+#list { columns: 260px; column-gap: 24px; }
+#list > div { margin-bottom: 14px; }
+#list h4 { break-after: avoid; }
+#list button { display: block; width: 100%; min-height: 44px; padding: 5px 8px; text-align: left; border-color: transparent; background: none; break-inside: avoid; line-height: 1.2; }
+#list button:hover { border-color: var(--soft); }
+#list small { display: block; font: 13px system-ui; color: var(--soft); }
+#list .elsewhere span { color: var(--soft); }
+#list .changed small { color: var(--amber); }
+#list [aria-pressed="true"] { background: #17324a; border-color: #7cc0ff; }
+#list [aria-pressed="true"], #list [aria-pressed="true"] span { color: #fff; }
+dialog { color: var(--text); background: #0a0d10; border: 1px solid var(--soft); border-radius: 6px; padding: 20px; width: min(640px, calc(100vw - 32px)); }
+dialog::backdrop { background: #000000b0; }
+dialog textarea { font: 14px/1.4 ui-monospace, monospace; margin: 12px 0; }
+dialog p { color: #ff8578; margin: 0 0 10px; min-height: 1.4em; }
+
+@media (max-width: 1000px) {
+  #tool { grid-template-columns: minmax(0, 1fr); gap: 14px; }
+  .work { display: contents; }
+  #tool .bar { margin: 0; }
+  #pictures { position: sticky; top: 0; z-index: 2; background: #000; padding: 6px 0; margin: -6px 0; }
+  .view { max-height: 45vh !important; }
+  .panel { grid-area: auto; position: static; max-height: none; }
+  .columns { grid-template-columns: minmax(0, 1fr); }
+  .joined, .joined select { width: 100%; min-width: 0; }
+}
 @media (max-width: 760px) {
   header, main { padding: 0 16px; }
   header { padding-top: 24px; }

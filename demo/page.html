@@ -15,20 +15,106 @@
   <h1>Vernier</h1>
   <p class="version">Version {{VERSION}}</p>
   <p class="lead">A font for amateur radio displays, in four cuts. Its letters and digits are based on Milford by Roger White, 1994.</p>
-  <nav><a href="#screen">On a screen</a><a href="#text">Your text</a><a href="#characters">Characters</a><a href="#download">Download</a></nav>
+  <nav><a href="#screen">On a display</a><a href="#text">Your text</a><a href="#characters">Characters</a><a href="#download">Download</a></nav>
 </header>
 
 <main>
 <section id="screen">
   <h2>On a radio display</h2>
-  <p>A drawing of the main screen of RemoteRadioDisplay, 800 × 480 pixels. Tap the upper or lower half of a digit to tune, and tap a key to switch it. MODE and BAND open a row of keys.</p>
-  <div class="bar">
-    <div class="choice" id="scenes" role="group" aria-label="Situation"></div>
-    <button id="tune" aria-pressed="false">Tune</button>
-    <button id="pixels" aria-pressed="false">Real size</button>
+  <p>Click any text to see its font and size, and change it. All texts of the same kind change together, on every screen.</p>
+  <div id="tool">
+    <div class="work">
+      <div class="bar">
+        <div class="with-label"><label for="screens">Screen</label>
+          <span class="joined"><button id="screen-before" aria-label="Screen before">‹</button><select id="screens"></select><button id="screen-after" aria-label="Next screen">›</button></span></div>
+        <div class="with-label"><span>Display</span><div class="choice" id="displays" role="group" aria-label="Display"></div></div>
+        <div class="with-label"><span>View</span><div class="choice" id="views" role="group" aria-label="View"></div></div>
+      </div>
+      <div class="bar">
+        <button id="tint" aria-pressed="false">Show fonts</button>
+        <button id="hold" title="The defaults are visible as long as you hold this button">Hold to see defaults</button>
+        <button id="undo">Undo</button>
+        <button id="redo">Redo</button>
+        <div class="choice" id="zooms" role="group" aria-label="Enlarged" hidden></div>
+      </div>
+      <div id="real-size" class="hint" hidden>
+        <label for="card-size">Hold a bank card against the monitor, and move the slider until the bar is as wide as the card. Then the picture is as large as on a 5 inch display.</label>
+        <input id="card-size" type="range" min="200" max="900" step="1">
+        <div id="card"></div>
+      </div>
+      <div id="pictures">
+        <figure>
+          <figcaption id="this-title" hidden>Your changes</figcaption>
+          <div class="view"><div id="stage" tabindex="0" role="application" aria-label="Radio screen. The arrow keys go from text to text, plus and minus change the size." aria-describedby="selected"><canvas id="radio" width="800" height="480"></canvas><svg id="overlay" aria-hidden="true"></svg></div></div>
+        </figure>
+        <figure id="other" hidden>
+          <figcaption id="other-title"></figcaption>
+          <div class="view"><div id="other-stage"><canvas id="other-radio" width="800" height="480"></canvas></div></div>
+        </figure>
+      </div>
+      <div id="legend" hidden></div>
+      <p class="note" id="picture-note"></p>
+    </div>
+
+    <aside class="panel" aria-label="The chosen kind of text">
+      <label for="role">Kind of text</label>
+      <select id="role"></select>
+      <p id="role-about" aria-live="polite"></p>
+      <div id="role-cuts" class="choice two" role="group" aria-label="Cut"></div>
+      <div class="setting">
+        <label for="role-size">Size <b id="role-size-value"></b></label>
+        <span class="slider"><button id="role-size-less" aria-label="Smaller">−</button><input id="role-size" type="range"><button id="role-size-more" aria-label="Larger">+</button></span>
+        <div id="role-sizes" role="group" aria-label="Sizes of the firmware"></div>
+        <p id="role-file"></p>
+      </div>
+      <div class="setting">
+        <label for="role-spacing">Letter spacing <b id="role-spacing-value"></b></label>
+        <span class="slider"><button id="role-spacing-less" aria-label="Closer">−</button><input id="role-spacing" type="range" min="-2" max="4"><button id="role-spacing-more" aria-label="Wider">+</button></span>
+      </div>
+      <div class="setting">
+        <label for="role-thickness">Thickness <b id="role-thickness-value"></b> <em>needs a new cut of the font</em></label>
+        <span class="slider"><button id="role-thickness-less" aria-label="Thinner">−</button><input id="role-thickness" type="range" min="-30" max="40"><button id="role-thickness-more" aria-label="Thicker">+</button></span>
+      </div>
+      <div class="setting"><span class="name">Colour</span><div id="role-colors" role="group" aria-label="Colour"></div></div>
+      <p id="role-fallback" hidden></p>
+      <div class="last"><p id="role-default"></p><button id="role-reset">Reset</button></div>
+      <details><summary id="role-screens-title"></summary><div id="role-screens"></div></details>
+    </aside>
+
+    <div class="below">
+      <div id="misfits">
+        <h3 id="misfits-title"></h3>
+        <div id="misfits-here"></div>
+        <div id="misfits-elsewhere" hidden><h4>On other screens</h4><div id="misfits-screens" class="choice"></div></div>
+      </div>
+      <div class="columns">
+        <div>
+          <h3>Your changes</h3>
+          <p><span id="change-count"></span>. <span id="message" role="status"></span></p>
+          <div class="choice"><button id="copy">Copy my changes</button><button id="paste">Paste changes</button><button id="reset">Reset all</button></div>
+          <h4>Everything at once</h4>
+          <div class="choice"><button id="all-smaller">All smaller</button><button id="all-larger">All larger</button>
+            <select id="all-cuts" aria-label="One cut everywhere"><option value="" disabled selected>One cut everywhere…</option></select></div>
+        </div>
+        <div>
+          <h3>Versions</h3>
+          <form id="save"><input id="version-name" type="text" maxlength="40" placeholder="Name, for example Larger labels" aria-label="Name of the version" autocomplete="off"><button>Save</button></form>
+          <ul id="versions"></ul>
+          <label class="with-label">Show beside the picture <select id="compare"></select></label>
+          <p id="no-storage" hidden>This browser does not keep your versions after you close the page. Copy your changes before you leave.</p>
+        </div>
+      </div>
+      <h3>All kinds of text</h3>
+      <p class="note">Grey names are not on this screen. If you click one, the page goes to a screen that has it.</p>
+      <div id="list"></div>
+    </div>
   </div>
-  <div class="frame"><svg id="radio" viewBox="0 0 800 480" role="group" aria-label="Radio screen"></svg></div>
-  <p class="note">The browser draws this picture. The display itself uses font files with 16 levels of grey, so its edges look a little different.</p>
+  <dialog id="paste-box" aria-labelledby="paste-title">
+    <h3 id="paste-title"></h3>
+    <textarea id="paste-text" rows="12" spellcheck="false" aria-labelledby="paste-title"></textarea>
+    <p id="paste-error" role="alert"></p>
+    <div class="choice"><button id="paste-use">Use these changes</button><button id="paste-close">Close</button></div>
+  </dialog>
 </section>
 
 <section id="text">
