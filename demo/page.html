@@ -1,0 +1,72 @@
+<!DOCTYPE html>
+<!-- Made by tools/make_demo.py from the files in demo/. The fonts are inside this file. -->
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; style-src 'unsafe-inline'; script-src 'unsafe-inline'">
+<title>Vernier {{VERSION}}</title>
+<style>
+{{STYLE}}
+</style>
+</head>
+<body>
+<header>
+  <h1>Vernier</h1>
+  <p class="version">Version {{VERSION}}</p>
+  <p class="lead">A font for amateur radio displays, in four cuts. Its letters and digits are based on Milford by Roger White, 1994.</p>
+  <nav><a href="#screen">On a screen</a><a href="#text">Your text</a><a href="#characters">Characters</a><a href="#download">Download</a></nav>
+</header>
+
+<main>
+<section id="screen">
+  <h2>On a radio display</h2>
+  <p>A drawing of the main screen of RemoteRadioDisplay, 800 × 480 pixels. Tap the upper or lower half of a digit to tune, and tap a key to switch it. MODE and BAND open a row of keys.</p>
+  <div class="bar">
+    <div class="choice" id="scenes" role="group" aria-label="Situation"></div>
+    <button id="tune" aria-pressed="false">Tune</button>
+    <button id="pixels" aria-pressed="false">Real size</button>
+  </div>
+  <div class="frame"><svg id="radio" viewBox="0 0 800 480" role="group" aria-label="Radio screen"></svg></div>
+  <p class="note">The browser draws this picture. The display itself uses font files with 16 levels of grey, so its edges look a little different.</p>
+</section>
+
+<section id="text">
+  <h2>Your own text</h2>
+  <div class="bar">
+    <label class="wide-field">Text <textarea id="sample" rows="2" spellcheck="false"></textarea></label>
+    <label class="size">Size <span id="size-value"></span><input id="size" type="range" min="12" max="200"></label>
+  </div>
+  <div class="choice" id="examples" role="group" aria-label="Examples"></div>
+  <div id="lines"></div>
+</section>
+
+<section id="characters">
+  <h2>Characters</h2>
+  <div class="bar">
+    <div class="choice" id="cuts" role="group" aria-label="Cut"></div>
+    <button id="points" aria-pressed="false">Show points</button>
+  </div>
+  <div class="inspector">
+    <div class="glyph">
+      <svg id="glyph" role="img"></svg>
+      <h3 id="glyph-name"></h3>
+      <dl id="glyph-facts"></dl>
+      <button id="add">Add to your text</button>
+    </div>
+    <div id="grid"></div>
+  </div>
+</section>
+
+<section id="download">
+  <h2>Download</h2>
+  <ul id="files"></ul>
+  <p>The fonts are free to use, change and share under the SIL Open Font License 1.1. Keep the license with the fonts when you share them.</p>
+</section>
+</main>
+<script type="application/json" id="data">{{DATA}}</script>
+<script type="module">
+{{SCRIPT}}
+</script>
+</body>
+</html>

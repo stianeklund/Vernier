@@ -1,0 +1,77 @@
+:root {
+  color-scheme: dark;
+  --panel: #101418; --line: #2c333b; --text: #e9edf1; --soft: #a3adb5; --amber: #efaa39;
+}
+* { box-sizing: border-box; }
+html { scroll-behavior: smooth; }
+body { margin: 0; background: #000; color: var(--text); font: 16px/1.55 system-ui, sans-serif; font-synthesis: none; }
+header, main { max-width: 1120px; margin: 0 auto; padding: 0 24px; }
+header { padding-top: 40px; }
+h1, h2, h3 { font-family: "Vernier Wide"; font-weight: 400; margin: 0; line-height: 1.1; }
+h1 { font-size: clamp(56px, 11vw, 104px); }
+h2 { font-size: 34px; margin-bottom: 10px; }
+h3 { font-size: 21px; }
+p { max-width: 68ch; margin: 0 0 16px; }
+section { padding: 56px 0 0; }
+#download { padding-bottom: 72px; }
+.version { color: var(--amber); font: 20px "Vernier Wide"; margin: 6px 0 14px; }
+.lead { font-size: 19px; }
+.note { color: var(--soft); font-size: 14px; margin-top: 10px; }
+nav { display: flex; flex-wrap: wrap; gap: 4px 24px; }
+a { color: var(--text); text-underline-offset: 4px; text-decoration-color: var(--amber); padding: 10px 0; }
+
+button {
+  font: 18px/1 "Vernier Wide"; color: var(--text); background: var(--panel); border: 1px solid var(--line);
+  border-radius: 4px; min-height: 44px; padding: 0 16px; cursor: pointer;
+}
+button:hover { border-color: var(--soft); }
+button[aria-pressed="true"] { color: #000; background: var(--amber); border-color: var(--amber); }
+:focus-visible { outline: 2px solid #6fb7ff; outline-offset: 2px; }
+.bar { display: flex; flex-wrap: wrap; gap: 12px; margin-bottom: 16px; align-items: end; }
+.choice { display: flex; flex-wrap: wrap; gap: 6px; }
+
+.frame { overflow-x: auto; border: 1px solid var(--line); border-radius: 6px; }
+#radio { display: block; width: 100%; background: #000; user-select: none; }
+#radio.pixels { width: 800px; }
+#radio [data-key], #radio [data-step] { cursor: pointer; }
+#radio .digit { fill: transparent; }
+@media (hover: hover) { #radio .digit:hover { fill: #ffffff1c; } }
+
+label { color: var(--soft); font-size: 14px; }
+.wide-field { flex: 1 1 340px; }
+.size { flex: 0 1 260px; }
+#size-value { color: var(--text); }
+textarea {
+  display: block; width: 100%; margin-top: 4px; padding: 9px 12px; resize: vertical; color: var(--text); background: var(--panel);
+  border: 1px solid var(--line); border-radius: 4px; font: 20px/1.35 "Vernier Text", system-ui;
+}
+input[type="range"] { display: block; width: 100%; height: 44px; margin: 0; accent-color: var(--amber); }
+.line { border-top: 1px solid var(--line); padding: 12px 0 16px; margin-top: 20px; }
+.line h3 { color: var(--amber); font-size: 17px; }
+.line h3 span { color: var(--soft); font: 14px system-ui; margin-left: 10px; }
+.line p { max-width: none; margin: 6px 0 0; line-height: 1.2; white-space: pre-wrap; overflow-wrap: anywhere; }
+
+.inspector { display: grid; grid-template-columns: 330px 1fr; gap: 32px; align-items: start; }
+.glyph { position: sticky; top: 16px; }
+#glyph { display: block; width: 100%; height: 340px; background: var(--panel); border-radius: 6px; margin-bottom: 14px; }
+dl { display: grid; grid-template-columns: auto 1fr; gap: 2px 16px; margin: 8px 0 16px; font-size: 14px; }
+dt { color: var(--soft); }
+dd { margin: 0; }
+#grid h3 { font-size: 17px; color: var(--soft); margin: 0 0 8px; }
+.cells { display: grid; grid-template-columns: repeat(auto-fill, minmax(46px, 1fr)); gap: 4px; margin-bottom: 22px; }
+.cells button { font-size: 25px; padding: 0; min-height: 48px; font-family: inherit; }
+
+#files { list-style: none; margin: 16px 0; padding: 0; }
+#files li { display: flex; flex-wrap: wrap; gap: 4px 20px; align-items: center; padding: 10px 0; border-top: 1px solid var(--line); }
+#files button { flex: 0 0 270px; text-align: left; }
+#files span { flex: 1 1 300px; }
+
+@media (max-width: 760px) {
+  header, main { padding: 0 16px; }
+  header { padding-top: 24px; }
+  h2 { font-size: 29px; }
+  .inspector { grid-template-columns: 1fr; gap: 20px; }
+  .glyph { position: static; }
+  #glyph { height: 260px; }
+}
+@media (prefers-reduced-motion: reduce) { html { scroll-behavior: auto; } }

@@ -1,0 +1,4 @@
+# The same line endings on every computer, so the scripts always make the same files
+* text=auto eol=lf
+# The files of Milford stay as they were downloaded
+sources/milford/** -text
