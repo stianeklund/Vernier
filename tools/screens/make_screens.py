@@ -198,6 +198,9 @@ def screen(state, display, roles, letters, full, empty, log):
         ink = mask > 200
         if ink.sum() == 0 or (changed & ink).sum() < 0.9 * ink.sum():  # Behind an open page
             continue
+        seen, count = np.unique(np.asarray(full)[ink], axis=0, return_counts=True)
+        if bytes(seen[count.argmax()]).hex() != item["color"]:  # From before a key or box got its last colour
+            continue
         around, clip = room(ground, box), item.pop("clip", None)
         if clip and item["role"] not in OWN_WIDTH:  # A part of the firmware draws nothing outside its area
             around[0], around[2] = max(around[0], min(clip[0], box[0])), min(around[2], max(clip[1] + 1, box[2]))
