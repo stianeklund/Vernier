@@ -12,7 +12,8 @@ from fontTools.ttLib import TTFont
 
 ROOT = Path(__file__).resolve().parent.parent
 FONTS = ("Vernier-Bold.otf", "VernierText-Bold.otf", "VernierWide-Bold.otf", "VernierKeys-Bold.otf")
-OTHERS = ("OFL.txt", "README.md", "ORIGIN.md", "specimen.png", "vernier-demo.html")
+OTHERS = ("OFL.txt", "README.md", "ORIGIN.md", "CHANGELOG.md", "specimen.png", "vernier-demo.html",
+          "docs/firmware.md", "docs/design.md", "docs/design-tool.png")
 DATE = (2026, 12, 26, 12, 0, 0)  # The same files always give the same zip
 
 
